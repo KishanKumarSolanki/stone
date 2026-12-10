@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TRUST_BADGES } from '../data/stoneNilData';
+import { TRUST_BADGES } from '../data/heroData';
 import { HerbalIcon, ProductMockupFallback } from './Icons';
 
 const HERO_TICKS = [
@@ -19,8 +19,8 @@ export default function HeroSection() {
       {/* Full-bleed Herbal Background Image */}
       <img
         src="/images/hero-bg.webp"
-        width="1280"
-        height="720"
+        width="1024"
+        height="576"
         alt=""
         aria-hidden="true"
         fetchPriority="high"

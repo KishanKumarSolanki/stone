@@ -16,15 +16,13 @@ export default function Header() {
           aria-label="स्वस्थ भारत हर्बल – होम"
           className="flex items-center gap-2.5 group"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50/90 p-1 ring-1 ring-orange-200/80 transition-transform group-hover:scale-105">
-            <img
-              src="/images/logo-cropped.webp"
-              width="45"
-              height="63"
-              alt="Swasth Bharat Herbal logo"
-              className="h-9 w-auto object-contain"
-            />
-          </div>
+          <img
+            src="/images/logo-cropped.webp"
+            width="45"
+            height="63"
+            alt="Swasth Bharat Herbal logo"
+            className="h-11 w-auto object-contain transition-transform group-hover:scale-105"
+          />
           <div className="leading-tight">
             <span className="block font-display text-lg sm:text-xl font-extrabold text-[#9e4508]">
               स्वस्थ भारत हर्बल

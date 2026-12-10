@@ -100,8 +100,8 @@ export default function ProblemsSection() {
                 <div className="overflow-hidden rounded-2xl border border-orange-200/80 bg-white p-2 shadow-sm">
                   <img
                     src="/images/solution-ayurveda.webp"
-                    width="680"
-                    height="510"
+                    width="560"
+                    height="420"
                     loading="lazy"
                     decoding="async"
                     alt="Stone Nil आयुर्वेदिक किडनी और मूत्र-तंत्र सपोर्ट समाधान"

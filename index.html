@@ -64,17 +64,13 @@
           var s = b.getElementsByTagName(e)[0];
           s.parentNode.insertBefore(t, s);
         }
-        ['scroll', 'pointerdown', 'keydown'].forEach(function (ev) {
+        ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
           f.addEventListener(ev, loadPixel, { once: true, passive: true });
         });
         f.addEventListener(
           'load',
           function () {
-            if ('requestIdleCallback' in f) {
-              f.requestIdleCallback(loadPixel, { timeout: 3000 });
-            } else {
-              f.setTimeout(loadPixel, 2500);
-            }
+            f.setTimeout(loadPixel, 8000);
           },
           { once: true }
         );

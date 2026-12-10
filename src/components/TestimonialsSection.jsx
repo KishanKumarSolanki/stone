@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { TESTIMONIAL_VIDEOS } from '../data/stoneNilData';
+import { TESTIMONIAL_VIDEOS } from '../data/heroData';
 
 const LOOP_VIDEOS = [
   ...TESTIMONIAL_VIDEOS.map((v) => ({ ...v, loopKey: `a-${v.id}` })),
@@ -28,8 +28,8 @@ function VideoCard({ video, isPlaying, onPlay }) {
           >
             <img
               src={video.thumbnail}
-              width="480"
-              height="360"
+              width="360"
+              height="480"
               alt={video.title}
               loading="lazy"
               decoding="async"
