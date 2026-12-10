@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ORDER_ENDPOINT, STONE_SIZES, STONE_TYPES } from '../data/stoneNilData';
+import { ORDER_ENDPOINT, STONE_SIZES } from '../data/stoneNilData';
 import { ProductMockupFallback } from './Icons';
 
 /**
@@ -7,23 +7,22 @@ import { ProductMockupFallback } from './Icons';
  */
 export default function OrderFormCard({
   idPrefix = 'inline',
+  selectedStoneType,
   onOpenPolicy,
   onOrderSuccess,
 }) {
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
-  const [stoneType, setStoneType] = useState('');
   const [stoneSize, setStoneSize] = useState('');
-  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const [packImgError, setPackImgError] = useState(false);
 
   const nameId = `${idPrefix}-name`;
   const mobileId = `${idPrefix}-mobile`;
-  const stoneTypeId = `${idPrefix}-stoneType`;
   const stoneSizeId = `${idPrefix}-stoneSize`;
-  const addressId = `${idPrefix}-address`;
+  const cityId = `${idPrefix}-city`;
 
   const handleMobileChange = (e) => {
     const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
@@ -37,7 +36,7 @@ export default function OrderFormCard({
     setErrorMsg('');
     const trimmedName = name.trim();
     const trimmedMob = mobile.trim();
-    const trimmedAddr = address.trim();
+    const trimmedCity = city.trim();
 
     if (trimmedName.length < 2) {
       setErrorMsg('कृपया अपना नाम लिखें।');
@@ -49,9 +48,9 @@ export default function OrderFormCard({
       document.getElementById(mobileId)?.focus();
       return;
     }
-    if (trimmedAddr.length < 10) {
-      setErrorMsg('कृपया पिन कोड के साथ पूरा पता लिखें।');
-      document.getElementById(addressId)?.focus();
+    if (trimmedCity.length < 2) {
+      setErrorMsg('कृपया अपने शहर का नाम लिखें।');
+      document.getElementById(cityId)?.focus();
       return;
     }
 
@@ -59,8 +58,9 @@ export default function OrderFormCard({
     const payload = {
       name: trimmedName,
       mobile: trimmedMob,
-      address: trimmedAddr,
-      stoneType: stoneType || 'नहीं चुना गया',
+      city: trimmedCity,
+      address: trimmedCity,
+      stoneType: selectedStoneType || '',
       stoneSize: stoneSize || 'नहीं चुना गया',
       product: 'Stone Nil',
       source: window.location.href,
@@ -82,9 +82,8 @@ export default function OrderFormCard({
       setBusy(false);
       setName('');
       setMobile('');
-      setStoneType('');
       setStoneSize('');
-      setAddress('');
+      setCity('');
       onOrderSuccess(payload);
     } catch {
       setBusy(false);
@@ -175,29 +174,6 @@ export default function OrderFormCard({
 
         <div>
           <label
-            htmlFor={stoneTypeId}
-            className="mb-1 block text-[15px] font-semibold text-orange-950"
-          >
-            आपको किस प्रकार की पथरी के बारे में जानकारी चाहिए?
-          </label>
-          <select
-            id={stoneTypeId}
-            name="stoneType"
-            value={stoneType}
-            onChange={(e) => setStoneType(e.target.value)}
-            className="w-full rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
-          >
-            <option value="">पथरी का प्रकार चुनें</option>
-            {STONE_TYPES.map((item) => (
-              <option key={item.id} value={item.label}>
-                {item.number}. {item.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label
             htmlFor={stoneSizeId}
             className="mb-1 block text-[15px] font-semibold text-orange-950"
           >
@@ -221,22 +197,22 @@ export default function OrderFormCard({
 
         <div>
           <label
-            htmlFor={addressId}
+            htmlFor={cityId}
             className="mb-1 block text-[15px] font-semibold text-orange-950"
           >
-            पूरा पता (पिन कोड के साथ) *
+            शहर का नाम *
           </label>
-          <textarea
-            id={addressId}
-            name="address"
-            autoComplete="street-address"
+          <input
+            id={cityId}
+            name="city"
+            type="text"
+            autoComplete="address-level2"
             required
-            maxLength={400}
-            rows={3}
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            placeholder="मकान नं., गली/मोहल्ला, शहर, राज्य और पिन कोड"
-            className="w-full resize-y rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
+            maxLength={80}
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            placeholder="अपने शहर का नाम लिखें"
+            className="w-full rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
           />
         </div>
       </div>

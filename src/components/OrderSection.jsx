@@ -4,6 +4,7 @@ import OrderFormCard from './OrderFormCard';
 
 export default function OrderSection({
   orderRef,
+  selectedStoneType,
   onOpenPolicy,
   onOrderSuccess,
 }) {
@@ -88,6 +89,7 @@ export default function OrderSection({
           <div className="lg:col-span-6">
             <OrderFormCard
               idPrefix="inline"
+              selectedStoneType={selectedStoneType}
               onOpenPolicy={onOpenPolicy}
               onOrderSuccess={onOrderSuccess}
             />

@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
 import OrderFormCard from './OrderFormCard';
 
-export default function OrderModal({ onClose, onOpenPolicy, onOrderSuccess }) {
+export default function OrderModal({
+  selectedStoneType,
+  onClose,
+  onOpenPolicy,
+  onOrderSuccess,
+}) {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -33,6 +38,7 @@ export default function OrderModal({ onClose, onOpenPolicy, onOrderSuccess }) {
 
         <OrderFormCard
           idPrefix="modal"
+          selectedStoneType={selectedStoneType}
           onOpenPolicy={onOpenPolicy}
           onOrderSuccess={onOrderSuccess}
         />

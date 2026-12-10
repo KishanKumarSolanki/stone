@@ -35,7 +35,7 @@ export default function ThankYouModal({ order, onClose }) {
             डाइट चार्ट)
           </p>
           <p className="mt-1">
-            <strong>पता:</strong> {order.address}
+            <strong>शहर:</strong> {order.city}
           </p>
         </div>
 

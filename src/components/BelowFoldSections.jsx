@@ -9,6 +9,7 @@ import FinalCtaSection from './FinalCtaSection';
 
 export default function BelowFoldSections({
   orderRef,
+  selectedStoneType,
   onOpenOrderModal,
   onOpenPolicy,
   onOrderSuccess,
@@ -22,6 +23,7 @@ export default function BelowFoldSections({
       <StepsSection />
       <OrderSection
         orderRef={orderRef}
+        selectedStoneType={selectedStoneType}
         onOpenPolicy={onOpenPolicy}
         onOrderSuccess={onOrderSuccess}
       />
