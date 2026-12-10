@@ -9,12 +9,13 @@ import FinalCtaSection from './FinalCtaSection';
 
 export default function BelowFoldSections({
   orderRef,
+  onOpenOrderModal,
   onOpenPolicy,
   onOrderSuccess,
 }) {
   return (
     <>
-      <ProblemsSection />
+      <ProblemsSection onOpenOrderModal={onOpenOrderModal} />
       <WhySection />
       <HerbsSection />
       {/* <ResultsSection /> */}
@@ -25,7 +26,7 @@ export default function BelowFoldSections({
         onOrderSuccess={onOrderSuccess}
       />
       <FaqSection />
-      <FinalCtaSection />
+      <FinalCtaSection onOpenOrderModal={onOpenOrderModal} />
     </>
   );
 }

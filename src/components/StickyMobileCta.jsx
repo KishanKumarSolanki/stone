@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function StickyMobileCta({ orderRef }) {
+export default function StickyMobileCta({ orderRef, onOpenOrderModal }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -30,12 +30,13 @@ export default function StickyMobileCta({ orderRef }) {
           कैश ऑन डिलीवरी · मुफ़्त डाइट चार्ट
         </span>
       </div>
-      <a
-        href="#order"
-        className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#2f7227] px-5 py-2.5 font-display text-base font-bold text-white shadow-md hover:bg-[#255b1e]"
+      <button
+        type="button"
+        onClick={onOpenOrderModal}
+        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2f7227] px-5 py-2.5 font-display text-base font-bold text-white shadow-md hover:bg-[#255b1e]"
       >
         ऑर्डर करें
-      </a>
+      </button>
     </div>
   );
 }

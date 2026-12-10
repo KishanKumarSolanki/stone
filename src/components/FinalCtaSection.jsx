@@ -1,7 +1,7 @@
 import { RIBBON_HIGHLIGHTS } from '../data/stoneNilData';
 import { HerbalIcon } from './Icons';
 
-export default function FinalCtaSection() {
+export default function FinalCtaSection({ onOpenOrderModal }) {
   return (
     <section
       aria-label="अंतिम ऑर्डर ऑफर"
@@ -39,13 +39,14 @@ export default function FinalCtaSection() {
         </div>
 
         <div className="mt-6">
-          <a
-            href="#order"
-            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#2f7227] px-8 py-3.5 font-display text-lg font-bold text-white shadow-[0_14px_28px_-8px_rgba(20,55,16,0.75)] ring-1 ring-emerald-200/40 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e] active:translate-y-0"
+          <button
+            type="button"
+            onClick={onOpenOrderModal}
+            className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#2f7227] px-8 py-3.5 font-display text-lg font-bold text-white shadow-[0_14px_28px_-8px_rgba(20,55,16,0.75)] ring-1 ring-emerald-200/40 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e] active:translate-y-0"
           >
             <span>अभी ऑर्डर करें</span>
             <HerbalIcon name="arrowRight" className="h-5 w-5" />
-          </a>
+          </button>
         </div>
       </div>
     </section>

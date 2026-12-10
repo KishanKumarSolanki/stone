@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { href: '#faq', label: 'FAQ' },
 ];
 
-export default function Header() {
+export default function Header({ onOpenOrderModal }) {
   return (
     <header className="sticky top-0 z-30 border-b border-orange-200/80 bg-[#fffaf4]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -45,12 +45,13 @@ export default function Header() {
           ))}
         </nav>
 
-        <a
-          href="#order"
-          className="inline-flex items-center justify-center rounded-full bg-[#2f7227] px-5 py-2.5 font-display text-sm sm:text-base font-bold text-white shadow-md shadow-emerald-950/20 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e] active:translate-y-0"
+        <button
+          type="button"
+          onClick={onOpenOrderModal}
+          className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#2f7227] px-5 py-2.5 font-display text-sm sm:text-base font-bold text-white shadow-md shadow-emerald-950/20 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e] active:translate-y-0"
         >
           अभी ऑर्डर करें
-        </a>
+        </button>
       </div>
     </header>
   );

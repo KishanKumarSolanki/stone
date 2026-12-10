@@ -8,7 +8,7 @@ const HERO_TICKS = [
   'स्वतंत्र लैब में हेवी मेटल की जाँच',
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ onOpenOrderModal }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
@@ -78,13 +78,14 @@ export default function HeroSection() {
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
-              <a
-                href="#order"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#2f7227] px-7 py-3.5 font-display text-lg font-bold text-white shadow-[0_14px_30px_-8px_rgba(20,55,16,0.85)] ring-1 ring-emerald-200/40 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e] active:translate-y-0"
+              <button
+                type="button"
+                onClick={onOpenOrderModal}
+                className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#2f7227] px-7 py-3.5 font-display text-lg font-bold text-white shadow-[0_14px_30px_-8px_rgba(20,55,16,0.85)] ring-1 ring-emerald-200/40 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e] active:translate-y-0"
               >
                 <span>50% छूट पर ऑर्डर करें</span>
                 <HerbalIcon name="arrowRight" className="h-5 w-5" />
-              </a>
+              </button>
 
               <a
                 href="#herbs"

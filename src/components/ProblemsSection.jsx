@@ -7,7 +7,7 @@ const SOLUTION_POINTS = [
   'मुफ़्त डाइट चार्ट और पूरे भारत में कैश ऑन डिलीवरी',
 ];
 
-export default function ProblemsSection() {
+export default function ProblemsSection({ onOpenOrderModal }) {
   return (
     <section
       id="problems"
@@ -137,13 +137,14 @@ export default function ProblemsSection() {
                 </ul>
 
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-                  <a
-                    href="#order"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2f7227] px-6 py-3 font-display text-base sm:text-lg font-bold text-white shadow-md shadow-emerald-950/20 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e]"
+                  <button
+                    type="button"
+                    onClick={onOpenOrderModal}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2f7227] px-6 py-3 font-display text-base sm:text-lg font-bold text-white shadow-md shadow-emerald-950/20 transition-all hover:-translate-y-0.5 hover:bg-[#255b1e]"
                   >
                     <span>50% छूट पर ऑर्डर करें</span>
                     <HerbalIcon name="arrowRight" className="h-4 w-4" />
-                  </a>
+                  </button>
                 </div>
 
                 <p className="mt-3 text-xs text-[#5c361c]">
