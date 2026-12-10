@@ -100,16 +100,30 @@ export default function OrderSection({
               10+ जड़ी-बूटियों का आयुर्वेदिक हर्बल फॉर्मूला, सीधे आपके घर।
             </p>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-3.5">
               {ORDER_PERKS.map((perk) => (
                 <li
                   key={perk.text}
-                  className="flex items-center gap-3.5 rounded-2xl border border-amber-100/25 bg-white/10 px-4 py-3.5 font-semibold text-amber-50 backdrop-blur-sm"
+                  className="group relative flex flex-col items-center gap-2.5 overflow-hidden rounded-2xl border border-white/30 bg-gradient-to-br from-white/20 via-[#ec761c]/15 to-white/5 p-3.5 text-center font-semibold text-amber-50 backdrop-blur-xl shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.45),inset_0_-6px_14px_rgba(236,118,28,0.2),0_12px_26px_-10px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 sm:flex-row sm:gap-3.5 sm:p-4 sm:text-left"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-200/20 text-amber-200">
-                    <HerbalIcon name={perk.icon} className="h-5 w-5" />
+                  {/* Top Liquid Gloss Sheen */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-1.5 top-1 h-1/2 rounded-t-xl bg-gradient-to-b from-white/25 to-transparent"
+                  />
+                  <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/50 bg-gradient-to-br from-white/35 via-amber-200/25 to-[#ec761c]/30 text-amber-100 backdrop-blur-md shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.7),0_6px_14px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-105">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0.5 top-0.5 h-1/2 rounded-t-lg bg-gradient-to-b from-white/60 to-transparent"
+                    />
+                    <HerbalIcon
+                      name={perk.icon}
+                      className="relative z-10 h-5 w-5 sm:h-6 sm:w-6 drop-shadow-xs"
+                    />
                   </span>
-                  <span>{perk.text}</span>
+                  <span className="relative z-10 text-[13.5px] sm:text-[15px] leading-snug drop-shadow-xs">
+                    {perk.text}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -149,7 +163,7 @@ export default function OrderSection({
               <h3 className="text-center font-display text-2xl sm:text-[26px] font-extrabold text-orange-900">
                 अपना ऑर्डर बुक करें
               </h3>
-              <p className="mt-1 text-center text-sm sm:text-[15px] text-orange-950/65">
+              <p className="mt-1 text-center text-sm sm:text-[15px] text-[#5c361c]">
                 फॉर्म भरें, हम कॉल करके पुष्टि करेंगे
               </p>
 
@@ -171,7 +185,7 @@ export default function OrderSection({
                   <strong className="block font-display text-lg font-extrabold text-orange-900">
                     Stone Nil – 30 टैबलेट
                   </strong>
-                  <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs sm:text-sm font-semibold text-orange-800">
+                  <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs sm:text-sm font-semibold text-[#9e4508]">
                     50% छूट · मुफ़्त डाइट चार्ट
                   </span>
                 </div>
@@ -260,7 +274,7 @@ export default function OrderSection({
                 {errorMsg}
               </p>
 
-              <p className="mt-1 text-center text-xs sm:text-[13.5px] text-orange-950/65">
+              <p className="mt-1 text-center text-xs sm:text-[13.5px] text-[#5c361c]">
                 ऑर्डर करके आप हमारी{' '}
                 <button
                   type="button"

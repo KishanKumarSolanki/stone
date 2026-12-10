@@ -28,6 +28,8 @@ function VideoCard({ video, isPlaying, onPlay }) {
           >
             <img
               src={video.thumbnail}
+              width="480"
+              height="360"
               alt={video.title}
               loading="lazy"
               decoding="async"
@@ -59,7 +61,7 @@ function VideoCard({ video, isPlaying, onPlay }) {
         <p className="font-display text-base font-bold text-orange-950">
           {video.title}
         </p>
-        <p className="mt-0.5 text-xs font-medium text-orange-950/60">
+        <p className="mt-0.5 text-xs font-medium text-[#5c361c]">
           YouTube Shorts
         </p>
       </div>
@@ -126,13 +128,13 @@ export default function TestimonialsSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto mb-8 max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
+          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-[#9e4508] ring-1 ring-orange-200">
             ग्राहक अनुभव
           </span>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-orange-900">
             हमारे ग्राहकों के वास्तविक अनुभव
           </h2>
-          <p className="mt-2 text-base sm:text-lg text-orange-950/75">
+          <p className="mt-2 text-base sm:text-lg text-[#5c361c]">
             ग्राहक अनुभव वीडियो और साझा की गई रिपोर्ट देखें
           </p>
         </div>

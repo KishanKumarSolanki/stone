@@ -40,7 +40,7 @@ function HerbCard({ herb }) {
         <h3 className="font-display text-lg font-bold text-orange-900 group-hover:text-orange-600 transition-colors">
           {herb.name}
         </h3>
-        <p className="text-xs sm:text-[13.5px] italic text-orange-950/65">
+        <p className="text-xs sm:text-[13.5px] italic text-[#5c361c]">
           {herb.latin}
         </p>
       </div>
@@ -56,13 +56,13 @@ export default function HerbsSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
+          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-[#9e4508] ring-1 ring-orange-200">
             सामग्री
           </span>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-orange-900">
             10+ पारंपरिक जड़ी-बूटियाँ, एक संतुलित फॉर्मूला
           </h2>
-          <p className="mt-2 text-base sm:text-lg text-orange-950/70">
+          <p className="mt-2 text-base sm:text-lg text-[#5c361c]">
             Stone Nil में ये जड़ी-बूटियाँ शामिल हैं। पूरी सूची और मात्रा उत्पाद
             के लेबल पर दी गई है।
           </p>

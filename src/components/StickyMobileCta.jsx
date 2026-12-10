@@ -26,7 +26,7 @@ export default function StickyMobileCta({ orderRef }) {
         <strong className="block font-display text-base font-extrabold text-orange-900">
           Stone Nil – 50% छूट
         </strong>
-        <span className="text-xs font-medium text-orange-950/70">
+        <span className="text-xs font-medium text-[#5c361c]">
           कैश ऑन डिलीवरी · मुफ़्त डाइट चार्ट
         </span>
       </div>

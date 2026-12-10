@@ -6,13 +6,13 @@ export default function WhySection() {
     <section id="why" className="bg-[#fffaf4] py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
+          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-[#9e4508] ring-1 ring-orange-200">
             विशेषताएँ
           </span>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-orange-900">
             क्यों चुनें Stone Nil?
           </h2>
-          <p className="mt-2 text-base sm:text-lg text-orange-950/70">
+          <p className="mt-2 text-base sm:text-lg text-[#5c361c]">
             आयुर्वेद की परंपरा, आधुनिक गुणवत्ता जाँच के साथ।
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function WhySection() {
               <h3 className="font-display text-[17px] sm:text-xl font-bold text-orange-900 leading-snug">
                 {card.title}
               </h3>
-              <p className="mt-1 sm:mt-1.5 text-[13.5px] sm:text-[15.5px] leading-relaxed text-orange-950/70">
+              <p className="mt-1 sm:mt-1.5 text-[13.5px] sm:text-[15.5px] leading-relaxed text-[#5c361c]">
                 {card.description}
               </p>
             </article>

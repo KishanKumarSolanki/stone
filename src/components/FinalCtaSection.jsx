@@ -26,7 +26,7 @@ export default function FinalCtaSection() {
               <span aria-hidden="true">{item.icon}</span>
               {item.text && <span>{item.text}</span>}
               {item.bold && (
-                <strong className="font-extrabold text-orange-700">
+                <strong className="font-extrabold text-[#9e4508]">
                   {item.bold}
                 </strong>
               )}

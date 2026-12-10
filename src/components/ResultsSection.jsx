@@ -3,12 +3,16 @@ const REPORT_COMPARISONS = [
     title: 'अल्ट्रासाउंड रिपोर्ट तुलना (पहले और बाद में)',
     subtitle: 'ग्राहक द्वारा साझा की गई अल्ट्रासाउंड रिपोर्ट का तुलनात्मक विवरण',
     image: '/images/before%20after.webp',
+    width: 640,
+    height: 537,
     alt: 'Stone Nil उपयोग से पहले और बाद की अल्ट्रासाउंड रिपोर्ट तुलना',
   },
   {
     title: 'केस रिपोर्ट तुलना (पहले बनाम बाद में)',
     subtitle: 'सोनोग्राफी रिपोर्ट आधारित केस स्टडी उदाहरण',
     image: '/images/effects.webp',
+    width: 640,
+    height: 585,
     alt: 'सोनोग्राफी रिपोर्ट के पहले और बाद के परिणाम की तुलना',
   },
 ];
@@ -21,13 +25,13 @@ export default function ResultsSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
+          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-[#9e4508] ring-1 ring-orange-200">
             रिपोर्ट परिणाम
           </span>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-orange-900">
             पहले और बाद की रिपोर्ट तुलना
           </h2>
-          <p className="mt-2 text-base sm:text-lg text-orange-950/70">
+          <p className="mt-2 text-base sm:text-lg text-[#5c361c]">
             साझा किए गए अल्ट्रासाउंड रिपोर्ट उदाहरण। पूरी तस्वीर देखने के लिए
             रिपोर्ट पर टैप करें।
           </p>
@@ -48,6 +52,8 @@ export default function ResultsSection() {
                 <div className="overflow-hidden bg-orange-50/50">
                   <img
                     src={item.image}
+                    width={item.width}
+                    height={item.height}
                     loading="lazy"
                     decoding="async"
                     alt={item.alt}
@@ -59,7 +65,7 @@ export default function ResultsSection() {
                     <h3 className="font-display text-lg font-bold text-orange-900">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-orange-950/65">
+                    <p className="text-xs sm:text-sm text-[#5c361c]">
                       {item.subtitle}
                     </p>
                   </div>
@@ -72,7 +78,7 @@ export default function ResultsSection() {
           ))}
         </div>
 
-        <p className="mx-auto mt-6 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-center text-xs sm:text-sm font-medium text-orange-950/75">
+        <p className="mx-auto mt-6 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-center text-xs sm:text-sm font-medium text-[#5c361c]">
           नोट: ये परिणाम संबंधित व्यक्ति की रिपोर्ट पर आधारित हैं। हर व्यक्ति में
           परिणाम अलग हो सकते हैं। किसी भी स्वास्थ्य समस्या के लिए डॉक्टर की सलाह
           अवश्य लें।

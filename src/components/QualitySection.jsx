@@ -11,13 +11,13 @@ import { HerbalIcon } from './Icons';
 function QualityHeading({ className = '' }) {
   return (
     <div className={className}>
-      <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
+      <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-[#9e4508] ring-1 ring-orange-200">
         गुणवत्ता जाँच
       </span>
       <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-orange-900">
         हर टैबलेट पर भरोसा
       </h2>
-      <p className="mt-2.5 text-base sm:text-lg text-orange-950/75 leading-relaxed">
+      <p className="mt-2.5 text-base sm:text-lg text-[#5c361c] leading-relaxed">
         Stone Nil के सैंपल की हेवी मेटल जाँच एक स्वतंत्र लैब में कराई गई है।
         परिणाम निर्धारित सीमा के भीतर पाए गए।
       </p>
@@ -124,7 +124,7 @@ export default function QualitySection() {
               ))}
             </ul>
 
-            <p className="mt-4 text-sm text-orange-950/65">
+            <p className="mt-4 text-sm text-[#5c361c]">
               रिपोर्ट: Delhi Analytical Research Laboratory, 24 अक्टूबर 2026
               (आयुष, हेवी मेटल)।
             </p>

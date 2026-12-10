@@ -12,7 +12,7 @@ export default function FaqSection() {
     <section id="faq" className="bg-[#fffaf4] py-14 sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
+          <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-[#9e4508] ring-1 ring-orange-200">
             FAQ
           </span>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-orange-900">
@@ -41,13 +41,13 @@ export default function FaqSection() {
                   <span>{item.question}</span>
                   <span
                     aria-hidden="true"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-lg font-bold text-orange-700"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-lg font-bold text-[#9e4508]"
                   >
                     {isOpen ? '–' : '+'}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-[15.5px] leading-relaxed text-orange-950/75">
+                  <div className="px-5 pb-4 text-[15.5px] leading-relaxed text-[#5c361c]">
                     {item.answer}
                   </div>
                 )}

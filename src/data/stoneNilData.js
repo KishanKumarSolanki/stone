@@ -1,3 +1,36 @@
+export const PROBLEMS = [
+  {
+    title: 'पेट के निचले हिस्से या पीठ में तेज दर्द',
+    image: '/images/symptom-pain.webp',
+    alt: 'पेट के निचले हिस्से या पीठ में तेज दर्द',
+  },
+  {
+    title: 'पेशाब करते समय जलन',
+    image: '/images/symptom-burning.webp',
+    alt: 'पेशाब करते समय जलन',
+  },
+  {
+    title: 'बार-बार पेशाब आना',
+    image: '/images/symptom-frequent.webp',
+    alt: 'बार-बार पेशाब आना',
+  },
+  {
+    title: 'पेशाब में खून आना',
+    image: '/images/symptom-blood.webp',
+    alt: 'पेशाब में खून आना',
+  },
+  {
+    title: 'मतली या उल्टी जैसा महसूस होना',
+    image: '/images/symptom-nausea.webp',
+    alt: 'मतली या उल्टी जैसा महसूस होना',
+  },
+  {
+    title: 'थकान महसूस होना',
+    image: '/images/symptom-fatigue.webp',
+    alt: 'थकान महसूस होना',
+  },
+];
+
 export const ORDER_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbzANMgdrLkdecjv97yscYDWVpnwtL-fc17mw3eybiobPFdWksmGaKqrISaaaYl97KT_/exec';
 

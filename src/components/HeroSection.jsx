@@ -8,29 +8,6 @@ const HERO_TICKS = [
   'स्वतंत्र लैब में हेवी मेटल की जाँच',
 ];
 
-const ORBIT_INGREDIENTS = [
-  {
-    name: 'गोखरू',
-    image: '/images/Tribulus_terrestris_Russia_(fruit).webp',
-    posClass: 'top-0 left-1/2 -translate-x-1/2 -translate-y-1/2',
-  },
-  {
-    name: 'पाषाणभेद',
-    image: '/images/20210605_Hortus_botanicus_Leiden_-_Bergenia_ligulata.webp',
-    posClass: 'top-1/2 right-0 translate-x-1/2 -translate-y-1/2',
-  },
-  {
-    name: 'वरुण छाल',
-    image: '/images/Obtuse-leaf_Crateva_(4022520308).webp',
-    posClass: 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2',
-  },
-  {
-    name: 'पुनर्नवा',
-    image: '/images/Boerhavia_diffusa_Punarnava.webp',
-    posClass: 'top-1/2 left-0 -translate-x-1/2 -translate-y-1/2',
-  },
-];
-
 export default function HeroSection() {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -41,7 +18,9 @@ export default function HeroSection() {
     >
       {/* Full-bleed Herbal Background Image */}
       <img
-        src="/images/hero-bg.jpg"
+        src="/images/hero-bg.webp"
+        width="1280"
+        height="720"
         alt=""
         aria-hidden="true"
         fetchPriority="high"
@@ -118,39 +97,20 @@ export default function HeroSection() {
 
           {/* Right Column: Dramatic Product Bottle Stage Over Background */}
           <div className="flex justify-center lg:col-span-6">
-            <div className="relative flex w-full max-w-[350px] sm:max-w-[440px] lg:max-w-[490px] items-center justify-center py-8 sm:py-6">
+            <div className="relative flex w-full max-w-[420px] sm:max-w-[440px] lg:max-w-[490px] items-center justify-center py-9 sm:py-6">
               {/* Soft Ambient Aura Ring (Transparent blend over hero bg) */}
               <div
                 aria-hidden="true"
-                className="absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.38)_0%,rgba(234,88,12,0.14)_52%,transparent_72%)] blur-md"
+                className="absolute inset-1 z-0 rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.38)_0%,rgba(234,88,12,0.14)_52%,transparent_72%)] blur-md"
               />
               <div
                 aria-hidden="true"
-                className="absolute h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] lg:h-[375px] lg:w-[375px] rounded-full border border-dashed border-amber-300/30"
+                className="pointer-events-none absolute z-0 h-[340px] w-[340px] sm:h-[375px] sm:w-[375px] lg:h-[415px] lg:w-[415px] rounded-full border border-amber-200/30"
               />
-
-              {/* Outer Rotating Circle with 4 Orbiting Ingredients */}
-              <div className="orbit-ring pointer-events-none absolute z-20 h-[300px] w-[300px] sm:h-[390px] sm:w-[390px] lg:h-[430px] lg:w-[430px] rounded-full border border-amber-200/35">
-                {ORBIT_INGREDIENTS.map((item) => (
-                  <div
-                    key={item.name}
-                    className={`absolute ${item.posClass}`}
-                  >
-                    <div className="orbit-item flex flex-col items-center">
-                      <div className="h-12 w-12 sm:h-14 sm:w-14 overflow-hidden rounded-full border-2 border-amber-200 bg-orange-950/80 shadow-[0_8px_20px_rgba(0,0,0,0.5)] ring-2 ring-orange-500/40">
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <span className="-mt-1.5 rounded-full border border-amber-200/80 bg-[#fff7ed] px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#2f7227] shadow-md whitespace-nowrap">
-                        {item.name}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute z-0 h-[295px] w-[295px] sm:h-[330px] sm:w-[330px] lg:h-[365px] lg:w-[365px] rounded-full border border-dashed border-amber-300/30"
+              />
 
               {/* Bottle Visual */}
               <div className="relative z-10 flex items-center justify-center">
@@ -162,7 +122,7 @@ export default function HeroSection() {
                     alt="Stone Nil – 30 टैबलेट की बोतल"
                     fetchPriority="high"
                     onError={() => setImgFailed(true)}
-                    className="w-[345px] sm:w-[390px] lg:w-[425px] scale-110 sm:scale-105 object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:scale-[1.13] sm:hover:scale-[1.08]"
+                    className="w-[390px] max-w-none scale-[1.2] sm:w-[400px] sm:max-w-full sm:scale-105 lg:w-[425px] object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:scale-[1.24] sm:hover:scale-[1.08]"
                   />
                 ) : (
                   <div className="transition-transform duration-500 hover:scale-[1.03]">
@@ -174,7 +134,7 @@ export default function HeroSection() {
               {/* 50% Discount Seal */}
               <div
                 aria-label="50 प्रतिशत छूट"
-                className="absolute top-1 left-0 sm:top-2 sm:left-1 z-30 flex h-20 w-20 sm:h-24 sm:w-24 -rotate-6 flex-col items-center justify-center rounded-full border-[3px] border-amber-100 bg-gradient-to-br from-[#f49546] to-[#ec761c] text-center font-display font-extrabold leading-none text-white shadow-2xl"
+                className="absolute top-0 left-2 sm:top-2 sm:left-1 z-30 flex h-20 w-20 sm:h-24 sm:w-24 -rotate-6 flex-col items-center justify-center rounded-full border-[3px] border-amber-100 bg-gradient-to-br from-[#c75a0a] to-[#9e4508] text-center font-display font-extrabold leading-none text-white shadow-2xl"
               >
                 <span className="text-2xl sm:text-3xl">50%</span>
                 <span className="mt-0.5 text-xs sm:text-sm font-bold text-amber-100">
@@ -183,7 +143,7 @@ export default function HeroSection() {
               </div>
 
               {/* Light Highlight Floating Pill */}
-              <div className="absolute bottom-1 right-0 sm:bottom-2 sm:right-2 z-30 flex items-center gap-2 rounded-2xl border border-amber-200/80 bg-[#fff7ed]/95 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#2f7227] shadow-xl backdrop-blur-md">
+              <div className="absolute bottom-0 right-2 sm:bottom-2 sm:right-2 z-30 flex items-center gap-2 rounded-2xl border border-amber-200/80 bg-[#fff7ed]/95 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#2f7227] shadow-xl backdrop-blur-md">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-[#ec761c]">
                   <HerbalIcon name="shield" className="h-3.5 w-3.5" />
                 </span>

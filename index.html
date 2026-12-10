@@ -10,40 +10,80 @@
       content="Stone Nil – 10+ आयुर्वेदिक जड़ी-बूटियों से बना हर्बल सप्लीमेंट। GMP इकाई में निर्मित, हेवी मेटल टेस्टेड, पूरे भारत में डिलीवरी।"
     />
     <link rel="icon" type="image/webp" href="/images/logo-cropped.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-bg.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/product.webp"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta:wght@600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta:wght@600;700;800&display=swap"
+      />
+    </noscript>
 
-    <!-- Meta Pixel Code (same Pixel as the current site) -->
+    <!-- Meta Pixel Code (deferred after first interaction or idle so FCP/LCP stay fast) -->
     <script>
-      !(function (f, b, e, v, n, t, s) {
+      !(function (f, b, e, v) {
         if (f.fbq) return;
-        n = f.fbq = function () {
+        var n = (f.fbq = function () {
           n.callMethod
             ? n.callMethod.apply(n, arguments)
             : n.queue.push(arguments);
-        };
+        });
         if (!f._fbq) f._fbq = n;
         n.push = n;
         n.loaded = !0;
         n.version = '2.0';
         n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
+        n('init', '1121456800255114');
+        n('track', 'PageView');
+
+        var loaded = false;
+        function loadPixel() {
+          if (loaded) return;
+          loaded = true;
+          var t = b.createElement(e);
+          t.async = !0;
+          t.src = v;
+          var s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        }
+        ['scroll', 'pointerdown', 'keydown'].forEach(function (ev) {
+          f.addEventListener(ev, loadPixel, { once: true, passive: true });
+        });
+        f.addEventListener(
+          'load',
+          function () {
+            if ('requestIdleCallback' in f) {
+              f.requestIdleCallback(loadPixel, { timeout: 3000 });
+            } else {
+              f.setTimeout(loadPixel, 2500);
+            }
+          },
+          { once: true }
+        );
       })(
         window,
         document,
         'script',
         'https://connect.facebook.net/en_US/fbevents.js'
       );
-      fbq('init', '1121456800255114');
-      fbq('track', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
   </head>
