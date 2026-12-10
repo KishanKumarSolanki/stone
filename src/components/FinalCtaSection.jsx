@@ -17,19 +17,23 @@ export default function FinalCtaSection() {
           Stone Nil – आज ही अपना पैक बुक करें
         </h2>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <div className="mx-auto mt-5 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3 md:flex md:max-w-none md:flex-wrap md:justify-center">
           {RIBBON_HIGHLIGHTS.map((item) => (
             <span
               key={`${item.text}-${item.bold}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-200/90 bg-[#fff7ed] px-3.5 py-1.5 text-sm sm:text-[15px] font-semibold text-orange-950 shadow-sm"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-200/90 bg-[#fff7ed] px-2.5 py-2 text-center text-[12.5px] leading-snug font-semibold text-orange-950 shadow-sm sm:text-sm md:rounded-full md:px-4 md:py-1.5 md:text-[15px]"
             >
-              <span aria-hidden="true">{item.icon}</span>
-              {item.text && <span>{item.text}</span>}
-              {item.bold && (
-                <strong className="font-extrabold text-[#9e4508]">
-                  {item.bold}
-                </strong>
-              )}
+              <span aria-hidden="true" className="shrink-0">
+                {item.icon}
+              </span>
+              <span>
+                {item.text && <span>{item.text} </span>}
+                {item.bold && (
+                  <strong className="font-extrabold text-[#9e4508]">
+                    {item.bold}
+                  </strong>
+                )}
+              </span>
             </span>
           ))}
         </div>

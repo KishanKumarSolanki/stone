@@ -10,7 +10,6 @@ const ThankYouModal = lazy(() => import('./components/ThankYouModal'));
 
 export default function App() {
   const orderRef = useRef(null);
-  const [selectedStoneType, setSelectedStoneType] = useState('kidney');
   const [policyTab, setPolicyTab] = useState(null);
   const [completedOrder, setCompletedOrder] = useState(null);
 
@@ -24,8 +23,6 @@ export default function App() {
         <Suspense fallback={null}>
           <BelowFoldSections
             orderRef={orderRef}
-            selectedStoneType={selectedStoneType}
-            onSelectStoneType={(id) => setSelectedStoneType(id)}
             onOpenPolicy={(tab) => setPolicyTab(tab)}
             onOrderSuccess={(order) => setCompletedOrder(order)}
           />

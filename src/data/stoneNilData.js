@@ -1,3 +1,11 @@
+export const STONE_SIZES = [
+  '5 mm से कम',
+  '5 mm से 10 mm',
+  '10 mm से 15 mm',
+  '15 mm से अधिक',
+  'साइज की जानकारी नहीं है',
+];
+
 export const STONE_TYPES = [
   {
     id: 'kidney',

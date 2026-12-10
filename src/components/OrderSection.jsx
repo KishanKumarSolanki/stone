@@ -1,16 +1,15 @@
 import { useState } from 'react';
-import { ORDER_ENDPOINT, ORDER_PERKS, STONE_TYPES } from '../data/stoneNilData';
+import { ORDER_ENDPOINT, ORDER_PERKS, STONE_SIZES } from '../data/stoneNilData';
 import { HerbalIcon, ProductMockupFallback } from './Icons';
 
 export default function OrderSection({
   orderRef,
-  selectedStoneType,
-  onSelectStoneType,
   onOpenPolicy,
   onOrderSuccess,
 }) {
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
+  const [stoneSize, setStoneSize] = useState('');
   const [address, setAddress] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [busy, setBusy] = useState(false);
@@ -46,14 +45,12 @@ export default function OrderSection({
       return;
     }
 
-    const selectedStoneObj = STONE_TYPES.find((t) => t.id === selectedStoneType);
-
     setBusy(true);
     const payload = {
       name: trimmedName,
       mobile: trimmedMob,
       address: trimmedAddr,
-      stoneType: selectedStoneObj ? selectedStoneObj.label : '',
+      stoneSize: stoneSize || 'नहीं चुना गया',
       product: 'Stone Nil',
       source: window.location.href,
       createdAt: new Date().toISOString(),
@@ -74,6 +71,7 @@ export default function OrderSection({
       setBusy(false);
       setName('');
       setMobile('');
+      setStoneSize('');
       setAddress('');
       onOrderSuccess(payload);
     } catch {
@@ -118,14 +116,14 @@ export default function OrderSection({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-1.5 top-1 h-1/2 rounded-t-xl bg-gradient-to-b from-white/25 to-transparent"
                   />
-                  <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/50 bg-gradient-to-br from-white/35 via-amber-200/25 to-[#ec761c]/30 text-amber-100 backdrop-blur-md shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.7),0_6px_14px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-105">
+                  <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/80 bg-gradient-to-br from-white/85 via-[#fff7ed]/75 to-amber-100/65 text-[#431a03] backdrop-blur-md shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.9),0_6px_14px_rgba(0,0,0,0.28)] transition-transform duration-300 group-hover:scale-105">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0.5 top-0.5 h-1/2 rounded-t-lg bg-gradient-to-b from-white/60 to-transparent"
+                      className="pointer-events-none absolute inset-x-0.5 top-0.5 h-1/2 rounded-t-lg bg-gradient-to-b from-white/75 to-transparent"
                     />
                     <HerbalIcon
                       name={perk.icon}
-                      className="relative z-10 h-5 w-5 sm:h-6 sm:w-6 drop-shadow-xs"
+                      className="relative z-10 h-5 w-5 sm:h-6 sm:w-6"
                     />
                   </span>
                   <span className="relative z-10 text-[13.5px] sm:text-[15px] leading-snug drop-shadow-xs">
@@ -244,21 +242,22 @@ export default function OrderSection({
 
                 <div>
                   <label
-                    htmlFor="stoneType"
+                    htmlFor="stoneSize"
                     className="mb-1 block text-[15px] font-semibold text-orange-950"
                   >
-                    किस प्रकार की पथरी की जानकारी चाहिए?
+                    स्टोन का साइज क्या है?
                   </label>
                   <select
-                    id="stoneType"
-                    name="stoneType"
-                    value={selectedStoneType}
-                    onChange={(e) => onSelectStoneType(e.target.value)}
+                    id="stoneSize"
+                    name="stoneSize"
+                    value={stoneSize}
+                    onChange={(e) => setStoneSize(e.target.value)}
                     className="w-full rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
                   >
-                    {STONE_TYPES.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.number}. {item.label}
+                    <option value="">स्टोन का साइज चुनें</option>
+                    {STONE_SIZES.map((size) => (
+                      <option key={size} value={size}>
+                        {size}
                       </option>
                     ))}
                   </select>
