@@ -5,7 +5,7 @@ export default function FinalCtaSection() {
   return (
     <section
       aria-label="अंतिम ऑर्डर ऑफर"
-      className="relative overflow-hidden bg-gradient-to-r from-[#9e4508] via-[#c75a0a] to-[#ec761c] py-10 sm:py-12 text-white"
+      className="relative overflow-hidden bg-gradient-to-r from-[#9e4508] via-[#c75a0a] to-[#ec761c] pt-10 pb-28 md:py-12 text-white"
     >
       <div
         aria-hidden="true"

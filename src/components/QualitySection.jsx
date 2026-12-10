@@ -8,9 +8,9 @@ import { HerbalIcon } from './Icons';
   before going live. Without it, delete or hide the lab-card block below.
 */
 
-function QualityHeading({ className = '' }) {
+function QualityHeading() {
   return (
-    <div className={className}>
+    <div className="mx-auto mb-10 max-w-2xl text-center">
       <span className="inline-block rounded-full bg-orange-100 px-4 py-1 text-sm font-semibold text-[#9e4508] ring-1 ring-orange-200">
         गुणवत्ता जाँच
       </span>
@@ -31,10 +31,9 @@ export default function QualitySection() {
   return (
     <section id="quality" className="bg-[#fffaf4] py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Mobile Top Heading */}
-          <QualityHeading className="text-center lg:hidden" />
+        <QualityHeading />
 
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Lab Report Card */}
           <div className="lg:col-span-5">
             <div className="mx-auto max-w-[400px] overflow-hidden rounded-2xl border border-orange-200/90 bg-white shadow-[0_20px_45px_-22px_rgba(154,52,18,0.35)]">
@@ -106,9 +105,7 @@ export default function QualitySection() {
 
           {/* Quality Results Breakdown */}
           <div className="lg:col-span-7">
-            <QualityHeading className="hidden lg:block" />
-
-            <ul className="lg:mt-6 space-y-3">
+            <ul className="space-y-3">
               {LAB_RESULTS.map((item) => (
                 <li
                   key={item.element}

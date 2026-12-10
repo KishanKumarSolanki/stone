@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { ORDER_ENDPOINT, ORDER_PERKS } from '../data/stoneNilData';
+import { ORDER_ENDPOINT, ORDER_PERKS, STONE_TYPES } from '../data/stoneNilData';
 import { HerbalIcon, ProductMockupFallback } from './Icons';
 
 export default function OrderSection({
   orderRef,
+  selectedStoneType,
+  onSelectStoneType,
   onOpenPolicy,
   onOrderSuccess,
 }) {
@@ -44,11 +46,14 @@ export default function OrderSection({
       return;
     }
 
+    const selectedStoneObj = STONE_TYPES.find((t) => t.id === selectedStoneType);
+
     setBusy(true);
     const payload = {
       name: trimmedName,
       mobile: trimmedMob,
       address: trimmedAddr,
+      stoneType: selectedStoneObj ? selectedStoneObj.label : '',
       product: 'Stone Nil',
       source: window.location.href,
       createdAt: new Date().toISOString(),
@@ -89,18 +94,20 @@ export default function OrderSection({
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            आज ही मँगाएँ{' '}
+            <span className="text-amber-200">Stone Nil</span>
+          </h2>
+          <p className="mt-2.5 text-base sm:text-lg text-orange-50/90">
+            10+ जड़ी-बूटियों का आयुर्वेदिक हर्बल फॉर्मूला, सीधे आपके घर।
+          </p>
+        </div>
+
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Perks & Money-Back Guarantee */}
           <div className="lg:col-span-6">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-              आज ही मँगाएँ{' '}
-              <span className="text-amber-200">Stone Nil</span>
-            </h2>
-            <p className="mt-2.5 text-base sm:text-lg text-orange-50/90">
-              10+ जड़ी-बूटियों का आयुर्वेदिक हर्बल फॉर्मूला, सीधे आपके घर।
-            </p>
-
-            <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-3.5">
+            <ul className="grid grid-cols-2 gap-3 sm:gap-3.5">
               {ORDER_PERKS.map((perk) => (
                 <li
                   key={perk.text}
@@ -233,6 +240,28 @@ export default function OrderSection({
                     placeholder="10 अंकों का नंबर"
                     className="w-full rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
                   />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="stoneType"
+                    className="mb-1 block text-[15px] font-semibold text-orange-950"
+                  >
+                    किस प्रकार की पथरी की जानकारी चाहिए?
+                  </label>
+                  <select
+                    id="stoneType"
+                    name="stoneType"
+                    value={selectedStoneType}
+                    onChange={(e) => onSelectStoneType(e.target.value)}
+                    className="w-full rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
+                  >
+                    {STONE_TYPES.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.number}. {item.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

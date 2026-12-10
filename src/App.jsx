@@ -3,9 +3,10 @@ import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import WhySection from './components/WhySection';
 import HerbsSection from './components/HerbsSection';
-import QualitySection from './components/QualitySection';
+// import QualitySection from './components/QualitySection';
 import TestimonialsSection from './components/TestimonialsSection';
 import ProblemsSection from './components/ProblemsSection';
+import StoneTypesSection from './components/StoneTypesSection';
 import ResultsSection from './components/ResultsSection';
 import StepsSection from './components/StepsSection';
 import OrderSection from './components/OrderSection';
@@ -19,6 +20,7 @@ const ThankYouModal = lazy(() => import('./components/ThankYouModal'));
 
 export default function App() {
   const orderRef = useRef(null);
+  const [selectedStoneType, setSelectedStoneType] = useState('kidney');
   const [policyTab, setPolicyTab] = useState(null);
   const [completedOrder, setCompletedOrder] = useState(null);
 
@@ -30,6 +32,10 @@ export default function App() {
         <HeroSection />
         <TestimonialsSection />
         <ProblemsSection />
+        {/* <StoneTypesSection
+          selectedType={selectedStoneType}
+          onSelectType={(id) => setSelectedStoneType(id)}
+        /> */}
         <WhySection />
         <HerbsSection />
         {/* <QualitySection /> */}
@@ -37,6 +43,8 @@ export default function App() {
         <StepsSection />
         <OrderSection
           orderRef={orderRef}
+          selectedStoneType={selectedStoneType}
+          onSelectStoneType={(id) => setSelectedStoneType(id)}
           onOpenPolicy={(tab) => setPolicyTab(tab)}
           onOrderSuccess={(order) => setCompletedOrder(order)}
         />
