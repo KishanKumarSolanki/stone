@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind", "Kohinoor Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Mukta", "Hind", "Kohinoor Devanagari", system-ui, sans-serif;
+
+  /* Logo-derived palette anchored on #ec761c (Orange) and #2f7227 (Green) */
+  --color-orange-50: #fff8f1;
+  --color-orange-100: #ffeedb;
+  --color-orange-200: #fed8b1;
+  --color-orange-300: #fcba7f;
+  --color-orange-400: #f5984b;
+  --color-orange-500: #f0832d;
+  --color-orange-600: #ec761c;
+  --color-orange-700: #c75a0a;
+  --color-orange-800: #9e4508;
+  --color-orange-900: #7a3406;
+  --color-orange-950: #431a03;
+
+  --color-brand-orange: #ec761c;
+  --color-brand-green: #2f7227;
+  --color-brand-green-dark: #255b1e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-ring {
+  animation: orbit-spin 24s linear infinite;
+}
+
+.orbit-item {
+  animation: orbit-counter-spin 24s linear infinite;
+}
+
+@keyframes icon-float {
+  0%,
+  100% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.icon-float {
+  animation: icon-float 3.2s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbit-ring,
+  .orbit-item,
+  .icon-float {
+    animation: none;
+  }
+}
