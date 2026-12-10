@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ORDER_ENDPOINT, STONE_SIZES } from '../data/stoneNilData';
+import { ORDER_ENDPOINT, STONE_SIZES, STONE_TYPES } from '../data/stoneNilData';
 import { ProductMockupFallback } from './Icons';
 
 /**
@@ -12,6 +12,7 @@ export default function OrderFormCard({
 }) {
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
+  const [stoneType, setStoneType] = useState('');
   const [stoneSize, setStoneSize] = useState('');
   const [address, setAddress] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -20,6 +21,7 @@ export default function OrderFormCard({
 
   const nameId = `${idPrefix}-name`;
   const mobileId = `${idPrefix}-mobile`;
+  const stoneTypeId = `${idPrefix}-stoneType`;
   const stoneSizeId = `${idPrefix}-stoneSize`;
   const addressId = `${idPrefix}-address`;
 
@@ -58,6 +60,7 @@ export default function OrderFormCard({
       name: trimmedName,
       mobile: trimmedMob,
       address: trimmedAddr,
+      stoneType: stoneType || 'नहीं चुना गया',
       stoneSize: stoneSize || 'नहीं चुना गया',
       product: 'Stone Nil',
       source: window.location.href,
@@ -79,6 +82,7 @@ export default function OrderFormCard({
       setBusy(false);
       setName('');
       setMobile('');
+      setStoneType('');
       setStoneSize('');
       setAddress('');
       onOrderSuccess(payload);
@@ -167,6 +171,29 @@ export default function OrderFormCard({
             placeholder="10 अंकों का नंबर"
             className="w-full rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
           />
+        </div>
+
+        <div>
+          <label
+            htmlFor={stoneTypeId}
+            className="mb-1 block text-[15px] font-semibold text-orange-950"
+          >
+            आपको किस प्रकार की पथरी के बारे में जानकारी चाहिए?
+          </label>
+          <select
+            id={stoneTypeId}
+            name="stoneType"
+            value={stoneType}
+            onChange={(e) => setStoneType(e.target.value)}
+            className="w-full rounded-xl border-[1.5px] border-orange-200 bg-[#fffdfa] px-3.5 py-3 text-base text-[#231810] transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/15"
+          >
+            <option value="">पथरी का प्रकार चुनें</option>
+            {STONE_TYPES.map((item) => (
+              <option key={item.id} value={item.label}>
+                {item.number}. {item.label}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>
