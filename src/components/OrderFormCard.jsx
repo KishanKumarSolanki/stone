@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { ORDER_ENDPOINT, STONE_SIZES } from '../data/stoneNilData';
 import { ProductMockupFallback } from './Icons';
 
+const THANK_YOU_URL = 'https://thanyou.stonenil.shop/';
+
 /**
  * Shared order booking form used both inline in OrderSection and inside OrderModal.
  */
@@ -9,13 +11,13 @@ export default function OrderFormCard({
   idPrefix = 'inline',
   selectedStoneType,
   onOpenPolicy,
-  onOrderSuccess,
 }) {
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
   const [stoneSize, setStoneSize] = useState('');
   const [city, setCity] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const [packImgError, setPackImgError] = useState(false);
 
@@ -34,6 +36,7 @@ export default function OrderFormCard({
     if (busy) return;
 
     setErrorMsg('');
+    setSuccessMsg('');
     const trimmedName = name.trim();
     const trimmedMob = mobile.trim();
     const trimmedCity = city.trim();
@@ -75,16 +78,27 @@ export default function OrderFormCard({
         body: JSON.stringify(payload),
       });
 
+      if (THANK_YOU_URL) {
+        const params = new URLSearchParams({
+          name: payload.name,
+          mobile: payload.mobile,
+          city: payload.city,
+          stoneType: payload.stoneType,
+          stoneSize: payload.stoneSize,
+        });
+        window.location.assign(`${THANK_YOU_URL}?${params.toString()}`);
+        return;
+      }
+
       if (typeof window.fbq === 'function') {
         window.fbq('track', 'Lead');
       }
-
       setBusy(false);
       setName('');
       setMobile('');
       setStoneSize('');
       setCity('');
-      onOrderSuccess(payload);
+      setSuccessMsg('धन्यवाद! आपका ऑर्डर अनुरोध प्राप्त हो गया है। हमारी टीम जल्द ही कॉल करेगी।');
     } catch {
       setBusy(false);
       setErrorMsg('आपकी जानकारी सेव नहीं हो सकी। कृपया फिर से कोशिश करें।');
@@ -104,7 +118,7 @@ export default function OrderFormCard({
         फॉर्म भरें, हम कॉल करके पुष्टि करेंगे
       </p>
 
-      <div className="mt-4 mb-5 flex items-center gap-3.5 rounded-2xl border border-orange-200/80 bg-[#fff7ed] p-3">
+      <div className="mt-4 mb-4 flex items-center gap-3.5 rounded-2xl border border-orange-200/80 bg-[#fff7ed] p-3">
         {!packImgError ? (
           <img
             src="/images/product.webp"
@@ -127,6 +141,15 @@ export default function OrderFormCard({
           </span>
         </div>
       </div>
+
+      {selectedStoneType && (
+        <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-[#2f7227]/25 bg-[#f0fdf4] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#2f7227]">
+          <span>
+            चयनित पथरी प्रकार: <strong>{selectedStoneType}</strong>
+          </span>
+          <input type="hidden" name="stoneType" value={selectedStoneType} />
+        </div>
+      )}
 
       <div className="space-y-3.5">
         <div>
@@ -225,12 +248,21 @@ export default function OrderFormCard({
         {busy ? 'भेजा जा रहा है…' : 'अभी ऑर्डर करें'}
       </button>
 
-      <p
-        role="alert"
-        className="mt-2.5 min-h-[22px] text-center text-sm font-medium text-red-700"
-      >
-        {errorMsg}
-      </p>
+      {successMsg ? (
+        <p
+          role="status"
+          className="mt-2.5 min-h-[22px] text-center text-sm font-semibold text-[#2f7227]"
+        >
+          {successMsg}
+        </p>
+      ) : (
+        <p
+          role="alert"
+          className="mt-2.5 min-h-[22px] text-center text-sm font-medium text-red-700"
+        >
+          {errorMsg}
+        </p>
+      )}
 
       <p className="mt-1 text-center text-xs sm:text-[13.5px] text-[#5c361c]">
         ऑर्डर करके आप हमारी{' '}

@@ -12,7 +12,6 @@ export default function BelowFoldSections({
   selectedStoneType,
   onOpenOrderModal,
   onOpenPolicy,
-  onOrderSuccess,
 }) {
   return (
     <>
@@ -25,7 +24,6 @@ export default function BelowFoldSections({
         orderRef={orderRef}
         selectedStoneType={selectedStoneType}
         onOpenPolicy={onOpenPolicy}
-        onOrderSuccess={onOrderSuccess}
       />
       <FaqSection />
       <FinalCtaSection onOpenOrderModal={onOpenOrderModal} />

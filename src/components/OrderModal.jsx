@@ -5,7 +5,6 @@ export default function OrderModal({
   selectedStoneType,
   onClose,
   onOpenPolicy,
-  onOrderSuccess,
 }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -40,7 +39,6 @@ export default function OrderModal({
           idPrefix="modal"
           selectedStoneType={selectedStoneType}
           onOpenPolicy={onOpenPolicy}
-          onOrderSuccess={onOrderSuccess}
         />
       </div>
     </div>

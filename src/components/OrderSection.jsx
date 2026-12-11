@@ -6,7 +6,6 @@ export default function OrderSection({
   orderRef,
   selectedStoneType,
   onOpenPolicy,
-  onOrderSuccess,
 }) {
   return (
     <section
@@ -91,7 +90,6 @@ export default function OrderSection({
               idPrefix="inline"
               selectedStoneType={selectedStoneType}
               onOpenPolicy={onOpenPolicy}
-              onOrderSuccess={onOrderSuccess}
             />
           </div>
         </div>

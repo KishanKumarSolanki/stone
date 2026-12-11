@@ -9,23 +9,17 @@ import { STONE_TYPES } from './data/heroData';
 const BelowFoldSections = lazy(() => import('./components/BelowFoldSections'));
 const OrderModal = lazy(() => import('./components/OrderModal'));
 const PolicyModal = lazy(() => import('./components/PolicyModal'));
-const ThankYouModal = lazy(() => import('./components/ThankYouModal'));
 
 export default function App() {
   const orderRef = useRef(null);
   const [selectedStoneId, setSelectedStoneId] = useState('kidney');
   const [orderModalOpen, setOrderModalOpen] = useState(false);
   const [policyTab, setPolicyTab] = useState(null);
-  const [completedOrder, setCompletedOrder] = useState(null);
 
   const selectedStoneLabel =
     STONE_TYPES.find((item) => item.id === selectedStoneId)?.label || '';
 
   const openOrderModal = () => setOrderModalOpen(true);
-  const handleOrderSuccess = (order) => {
-    setOrderModalOpen(false);
-    setCompletedOrder(order);
-  };
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip">
@@ -45,7 +39,6 @@ export default function App() {
             selectedStoneType={selectedStoneLabel}
             onOpenOrderModal={openOrderModal}
             onOpenPolicy={(tab) => setPolicyTab(tab)}
-            onOrderSuccess={handleOrderSuccess}
           />
         </Suspense>
       </main>
@@ -61,7 +54,6 @@ export default function App() {
             selectedStoneType={selectedStoneLabel}
             onClose={() => setOrderModalOpen(false)}
             onOpenPolicy={(tab) => setPolicyTab(tab)}
-            onOrderSuccess={handleOrderSuccess}
           />
         )}
         {policyTab && (
@@ -69,12 +61,6 @@ export default function App() {
             activeTab={policyTab}
             onSelectTab={(tab) => setPolicyTab(tab)}
             onClose={() => setPolicyTab(null)}
-          />
-        )}
-        {completedOrder && (
-          <ThankYouModal
-            order={completedOrder}
-            onClose={() => setCompletedOrder(null)}
           />
         )}
       </Suspense>
