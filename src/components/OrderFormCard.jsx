@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ORDER_ENDPOINT, STONE_SIZES } from '../data/stoneNilData';
 import { ProductMockupFallback } from './Icons';
 
-const THANK_YOU_URL = 'https://thanyou.stonenil.shop/';
+const THANK_YOU_URL = '/thankyou';
 
 /**
  * Shared order booking form used both inline in OrderSection and inside OrderModal.
@@ -78,6 +78,10 @@ export default function OrderFormCard({
         body: JSON.stringify(payload),
       });
 
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead');
+      }
+
       if (THANK_YOU_URL) {
         const params = new URLSearchParams({
           name: payload.name,
@@ -86,12 +90,10 @@ export default function OrderFormCard({
           stoneType: payload.stoneType,
           stoneSize: payload.stoneSize,
         });
-        window.location.assign(`${THANK_YOU_URL}?${params.toString()}`);
+        window.setTimeout(() => {
+          window.location.assign(`${THANK_YOU_URL}?${params.toString()}`);
+        }, 120);
         return;
-      }
-
-      if (typeof window.fbq === 'function') {
-        window.fbq('track', 'Lead');
       }
       setBusy(false);
       setName('');

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ec761c" />
+    <title>धन्यवाद | swasthbharatherbal – स्वस्थ भारत हर्बल</title>
+    <meta
+      name="description"
+      content="आपका swasthbharatherbal ऑर्डर अनुरोध प्राप्त हो गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।"
+    />
+    <link rel="icon" type="image/webp" href="/thankyou/images/logo-cropped.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta:wght@700;800&display=swap"
+    />
+    <link rel="stylesheet" href="/thankyou/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="brand" aria-label="स्वस्थ भारत हर्बल">
+          <img
+            src="/thankyou/images/logo-cropped.webp"
+            width="45"
+            height="63"
+            alt="Swasth Bharat Herbal Logo"
+          />
+          <div class="brand-text">
+            <strong>स्वस्थ भारत हर्बल</strong>
+            <span>SWASTH BHARAT HERBAL</span>
+          </div>
+        </a>
+        <span class="status-pill">ऑर्डर कन्फर्म</span>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <section class="thankyou-card" aria-labelledby="thankyou-heading">
+        <div class="check-badge" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.5l4.2 4.2L19 7" />
+          </svg>
+        </div>
+
+        <span class="eyebrow">ऑर्डर अनुरोध सफलतापूर्वक प्राप्त हुआ</span>
+        <h1 id="thankyou-heading">धन्यवाद! आपका ऑर्डर बुक हो गया है</h1>
+        <p class="lead">
+          हमारी टीम जल्द ही आपके दिए गए मोबाइल नंबर पर कॉल करके ऑर्डर की पुष्टि
+          करेगी।
+        </p>
+
+        <div class="product-summary">
+          <img
+            src="/thankyou/images/product.webp"
+            width="84"
+            height="84"
+            alt="Stone Nil – 30 टैबलेट"
+          />
+          <div class="product-info">
+            <h2>Stone Nil – 30 टैबलेट</h2>
+            <p class="offer-tag">50% छूट · मुफ़्त डाइट चार्ट · कैश ऑन डिलीवरी</p>
+            <div class="order-details" id="orderDetails">
+              <p><strong>स्थिति:</strong> कॉल पर पुष्टि बाकी</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-steps">
+          <h3>आगे क्या होगा?</h3>
+          <div class="steps-grid">
+            <div class="step-box">
+              <span class="step-num">1</span>
+              <div>
+                <strong>कॉल पर पुष्टि</strong>
+                <p>हमारी टीम कुछ ही देर में कॉल करके आपका ऑर्डर कन्फर्म करेगी।</p>
+              </div>
+            </div>
+            <div class="step-box">
+              <span class="step-num">2</span>
+              <div>
+                <strong>पैक डिस्पैच</strong>
+                <p>आपका Stone Nil पैक और मुफ़्त डाइट चार्ट आपके शहर भेजा जाएगा।</p>
+              </div>
+            </div>
+            <div class="step-box">
+              <span class="step-num">3</span>
+              <div>
+                <strong>घर पर डिलीवरी</strong>
+                <p>पैक मिलने पर कैश ऑन डिलीवरी से आसानी से भुगतान करें।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a href="/" class="btn-primary">वेबसाइट पर वापस जाएँ</a>
+        </div>
+
+        <p class="support-note">
+          किसी भी सहायता के लिए ईमेल करें:
+          <a href="mailto:info@swasthbharatherbal.com">info@swasthbharatherbal.com</a>
+        </p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var name = params.get('name');
+        var mobile = params.get('mobile');
+        var stoneType = params.get('stoneType');
+        var stoneSize = params.get('stoneSize');
+        var city = params.get('city');
+        var heading = document.getElementById('thankyou-heading');
+        var details = document.getElementById('orderDetails');
+
+        if (heading && name) {
+          heading.textContent = 'धन्यवाद, ' + name + '! आपका ऑर्डर बुक हो गया है';
+        }
+        if (!details) return;
+
+        var rows = [];
+        if (mobile) rows.push('<p><strong>मोबाइल:</strong> ' + escapeHtml(mobile) + '</p>');
+        if (stoneType) rows.push('<p><strong>पथरी प्रकार:</strong> ' + escapeHtml(stoneType) + '</p>');
+        if (stoneSize) rows.push('<p><strong>स्टोन साइज:</strong> ' + escapeHtml(stoneSize) + '</p>');
+        if (city) rows.push('<p><strong>शहर:</strong> ' + escapeHtml(city) + '</p>');
+
+        if (rows.length > 0) {
+          details.innerHTML = rows.join('');
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+      })();
+    </script>
+  </body>
+</html>
