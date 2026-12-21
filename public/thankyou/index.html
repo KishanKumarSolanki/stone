@@ -89,7 +89,7 @@
               <span class="step-num">2</span>
               <div>
                 <strong>पैक डिस्पैच</strong>
-                <p>आपका Stone Nil पैक और मुफ़्त डाइट चार्ट आपके शहर भेजा जाएगा।</p>
+                <p>आपका Stone Nil पैक और मुफ़्त डाइट चार्ट आपके पते पर भेजा जाएगा।</p>
               </div>
             </div>
             <div class="step-box">
@@ -119,8 +119,7 @@
         var name = params.get('name');
         var mobile = params.get('mobile');
         var stoneType = params.get('stoneType');
-        var stoneSize = params.get('stoneSize');
-        var city = params.get('city');
+        var address = params.get('address') || params.get('city');
         var heading = document.getElementById('thankyou-heading');
         var details = document.getElementById('orderDetails');
 
@@ -132,8 +131,7 @@
         var rows = [];
         if (mobile) rows.push('<p><strong>मोबाइल:</strong> ' + escapeHtml(mobile) + '</p>');
         if (stoneType) rows.push('<p><strong>पथरी प्रकार:</strong> ' + escapeHtml(stoneType) + '</p>');
-        if (stoneSize) rows.push('<p><strong>स्टोन साइज:</strong> ' + escapeHtml(stoneSize) + '</p>');
-        if (city) rows.push('<p><strong>शहर:</strong> ' + escapeHtml(city) + '</p>');
+        if (address) rows.push('<p><strong>पूरा पता:</strong> ' + escapeHtml(address) + '</p>');
 
         if (rows.length > 0) {
           details.innerHTML = rows.join('');
