@@ -22,22 +22,64 @@
       href="/images/product.webp"
       fetchpriority="high"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta:wght@600;700;800&display=swap"
-      media="print"
-      onload="this.media='all'"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/hind-devanagari-700-normal.woff2"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta:wght@600;700;800&display=swap"
-      />
-    </noscript>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/hind-devanagari-400-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/hind-latin-700-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/hind-latin-400-normal.woff2"
+    />
+    <style>
+      @font-face {
+        font-family: Hind;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/hind-latin-400-normal.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: Hind;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/hind-latin-700-normal.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: Hind;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/hind-devanagari-400-normal.woff2) format("woff2");
+        unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC;
+      }
+      @font-face {
+        font-family: Hind;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/hind-devanagari-700-normal.woff2) format("woff2");
+        unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC;
+      }
+    </style>
 
-    <!-- Meta Pixel Code (deferred after first interaction or idle so FCP/LCP stay fast) -->
+    <!-- Meta Pixel Code (deferred to browser idle so FCP/LCP/INP stay fast) -->
     <script>
       !(function (f, b, e, v) {
         if (f.fbq) return;
@@ -64,13 +106,21 @@
           var s = b.getElementsByTagName(e)[0];
           s.parentNode.insertBefore(t, s);
         }
+        function schedulePixel() {
+          if (loaded) return;
+          if ('requestIdleCallback' in f) {
+            f.requestIdleCallback(loadPixel, { timeout: 2500 });
+          } else {
+            f.setTimeout(loadPixel, 150);
+          }
+        }
         ['scroll', 'pointerdown', 'touchstart', 'mousemove', 'keydown'].forEach(function (ev) {
-          f.addEventListener(ev, loadPixel, { once: true, passive: true });
+          f.addEventListener(ev, schedulePixel, { once: true, passive: true });
         });
         f.addEventListener(
           'load',
           function () {
-            f.setTimeout(loadPixel, 8000);
+            f.setTimeout(schedulePixel, 8000);
           },
           { once: true }
         );

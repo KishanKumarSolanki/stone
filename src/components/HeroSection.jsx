@@ -39,14 +39,14 @@ export default function HeroSection({ onOpenOrderModal }) {
       {/* Warm Orange Spotlight Behind Product */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-[8%] -translate-y-1/2 h-[440px] w-[440px] rounded-full bg-[#ec761c]/30 blur-3xl"
+        className="pointer-events-none absolute bottom-12 right-[8%] h-[440px] w-[440px] rounded-full bg-[#ec761c]/30 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Existing Copy Preserved Verbatim */}
           <div className="min-w-0 text-center lg:col-span-6 lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-[#fff7ed]/95 px-3.5 py-1 text-xs sm:px-4 sm:py-1.5 sm:text-[15px] font-bold text-[#7a3406] backdrop-blur-md shadow-lg">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-[#fff7ed]/95 px-3.5 py-1 text-xs sm:px-4 sm:py-1.5 sm:text-[15px] font-bold text-[#7a3406] shadow-lg">
               <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#2f7227] animate-pulse" />
               आयुर्वेदिक प्रोप्राइटरी मेडिसिन · 30 टैबलेट
             </span>
@@ -89,7 +89,7 @@ export default function HeroSection({ onOpenOrderModal }) {
 
               <a
                 href="#herbs"
-                className="inline-flex items-center justify-center rounded-full border border-amber-100/55 bg-black/20 px-4 py-3 sm:px-6 sm:py-3.5 font-display text-sm sm:text-lg font-bold text-amber-50 backdrop-blur-md transition-all hover:bg-white/15"
+                className="inline-flex items-center justify-center rounded-full border border-amber-100/55 bg-black/30 px-4 py-3 sm:px-6 sm:py-3.5 font-display text-sm sm:text-lg font-bold text-amber-50 transition-all hover:bg-white/15"
               >
                 जड़ी-बूटियाँ देखें
               </a>
@@ -144,7 +144,7 @@ export default function HeroSection({ onOpenOrderModal }) {
               </div>
 
               {/* Light Highlight Floating Pill */}
-              <div className="absolute bottom-0 right-2 sm:bottom-2 sm:right-2 z-30 flex items-center gap-2 rounded-2xl border border-amber-200/80 bg-[#fff7ed]/95 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#2f7227] shadow-xl backdrop-blur-md">
+              <div className="absolute bottom-0 right-2 sm:bottom-2 sm:right-2 z-30 flex items-center gap-2 rounded-2xl border border-amber-200/80 bg-[#fff7ed]/95 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#2f7227] shadow-xl">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-[#ec761c]">
                   <HerbalIcon name="shield" className="h-3.5 w-3.5" />
                 </span>

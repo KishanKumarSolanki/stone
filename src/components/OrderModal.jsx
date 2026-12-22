@@ -19,7 +19,7 @@ export default function OrderModal({
       role="dialog"
       aria-modal="true"
       aria-label="अपना ऑर्डर बुक करें"
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/65 p-4 py-6 backdrop-blur-xs sm:items-center"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/65 p-4 py-6 sm:items-center"
       onClick={onClose}
     >
       <div

@@ -10,12 +10,41 @@
       content="आपका swasthbharatherbal ऑर्डर अनुरोध प्राप्त हो गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।"
     />
     <link rel="icon" type="image/webp" href="/thankyou/images/logo-cropped.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta:wght@700;800&display=swap"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/hind-devanagari-700-normal.woff2"
     />
+    <style>
+      @font-face {
+        font-family: Hind;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/hind-latin-400-normal.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: Hind;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/hind-latin-700-normal.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: Hind;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/hind-devanagari-400-normal.woff2) format("woff2");
+        unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC;
+      }
+      @font-face {
+        font-family: Hind;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/hind-devanagari-700-normal.woff2) format("woff2");
+        unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC;
+      }
+    </style>
     <link rel="stylesheet" href="/thankyou/style.css" />
   </head>
   <body>

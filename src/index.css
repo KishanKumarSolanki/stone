@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Hind", "Kohinoor Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-display: "Mukta", "Hind", "Kohinoor Devanagari", system-ui, sans-serif;
+  --font-display: "Hind", "Kohinoor Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
 
   /* Logo-derived palette anchored on #ec761c (Orange) and #2f7227 (Green) */
   --color-orange-50: #fff8f1;
@@ -61,11 +61,36 @@
   display: none;
 }
 
+main > section:not(#top) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+@keyframes testimonials-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.testimonials-marquee {
+  animation: testimonials-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.testimonials-marquee:hover,
+.testimonials-marquee.is-paused {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .icon-float {
+  .icon-float,
+  .testimonials-marquee {
     animation: none;
   }
 }

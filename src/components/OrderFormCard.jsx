@@ -56,6 +56,8 @@ export default function OrderFormCard({
     }
 
     setBusy(true);
+    // Paint visual "submitting" state before starting network/pixel work to keep INP fast.
+    await new Promise((resolve) => window.requestAnimationFrame(resolve));
     const payload = {
       name: trimmedName,
       mobile: trimmedMob,

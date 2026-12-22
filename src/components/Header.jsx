@@ -13,14 +13,13 @@ export default function Header({ onOpenOrderModal }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
           href="#top"
-          aria-label="स्वस्थ भारत हर्बल – होम"
           className="flex items-center gap-2.5 group"
         >
           <img
             src="/images/logo-cropped.webp"
             width="45"
             height="63"
-            alt="Swasth Bharat Herbal logo"
+            alt=""
             className="h-11 w-auto object-contain transition-transform group-hover:scale-105"
           />
           <div className="leading-tight">

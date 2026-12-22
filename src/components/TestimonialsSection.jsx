@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { TESTIMONIAL_VIDEOS } from '../data/heroData';
 
 const LOOP_VIDEOS = [
   ...TESTIMONIAL_VIDEOS.map((v) => ({ ...v, loopKey: `a-${v.id}` })),
   ...TESTIMONIAL_VIDEOS.map((v) => ({ ...v, loopKey: `b-${v.id}` })),
-  ...TESTIMONIAL_VIDEOS.map((v) => ({ ...v, loopKey: `c-${v.id}` })),
 ];
 
 function VideoCard({ video, isPlaying, onPlay }) {
   return (
-    <article className="w-[74vw] max-w-[270px] shrink-0 overflow-hidden rounded-2xl border border-orange-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:shadow-lg hover:shadow-orange-900/10 sm:w-[270px] lg:w-[290px]">
+    <article className="w-[74vw] max-w-[270px] shrink-0 overflow-hidden rounded-2xl border border-orange-200/90 bg-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:shadow-lg hover:shadow-orange-900/10 sm:w-[270px] lg:w-[290px]">
       <div className="relative aspect-[9/16] w-full bg-neutral-900">
         {isPlaying ? (
           <iframe
@@ -70,56 +69,7 @@ function VideoCard({ video, isPlaying, onPlay }) {
 }
 
 export default function TestimonialsSection() {
-  const trackRef = useRef(null);
-  const posRef = useRef(0);
-  const pausedRef = useRef(false);
   const [playingKey, setPlayingKey] = useState(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-    const speedPxPerSec = 42;
-
-    const step = (now) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      const setWidth = track.scrollWidth / 3;
-      if (!pausedRef.current && playingKey === null && setWidth > 0) {
-        posRef.current += speedPxPerSec * dt;
-        if (posRef.current >= setWidth) {
-          posRef.current -= setWidth;
-        }
-        track.scrollLeft = posRef.current;
-      }
-
-      rafId = window.requestAnimationFrame(step);
-    };
-
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [playingKey]);
-
-  const handlePause = () => {
-    pausedRef.current = true;
-  };
-
-  const handleResume = () => {
-    const track = trackRef.current;
-    if (track) {
-      const setWidth = track.scrollWidth / 3;
-      posRef.current = setWidth > 0 ? track.scrollLeft % setWidth : track.scrollLeft;
-    }
-    pausedRef.current = false;
-  };
 
   return (
     <section
@@ -139,22 +89,21 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        <div
-          ref={trackRef}
-          onMouseEnter={handlePause}
-          onMouseLeave={handleResume}
-          onTouchStart={handlePause}
-          onTouchEnd={handleResume}
-          className="no-scrollbar flex gap-4 overflow-x-auto pb-2 sm:gap-5 lg:gap-6"
-        >
-          {LOOP_VIDEOS.map((video) => (
-            <VideoCard
-              key={video.loopKey}
-              video={video}
-              isPlaying={playingKey === video.loopKey}
-              onPlay={() => setPlayingKey(video.loopKey)}
-            />
-          ))}
+        <div className="overflow-hidden pb-2">
+          <div
+            className={`testimonials-marquee flex w-max gap-4 pr-4 sm:gap-5 sm:pr-5 lg:gap-6 lg:pr-6 ${
+              playingKey !== null ? 'is-paused' : ''
+            }`}
+          >
+            {LOOP_VIDEOS.map((video) => (
+              <VideoCard
+                key={video.loopKey}
+                video={video}
+                isPlaying={playingKey === video.loopKey}
+                onPlay={() => setPlayingKey(video.loopKey)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
