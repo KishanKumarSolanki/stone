@@ -6,7 +6,6 @@ import {
   useRef,
   useState,
 } from 'react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import StoneTypesSection from './components/StoneTypesSection';
@@ -25,14 +24,8 @@ export default function App() {
   const [policyTab, setPolicyTab] = useState(null);
   const [BelowFold, setBelowFold] = useState(null);
   const [OrderModalComp, setOrderModalComp] = useState(null);
-  const [enableSpeedInsights, setEnableSpeedInsights] = useState(false);
 
   useEffect(() => {
-    const host = window.location.hostname;
-    if (host && host !== 'localhost' && host !== '127.0.0.1') {
-      startTransition(() => setEnableSpeedInsights(true));
-    }
-
     let cancelled = false;
     loadBelowFold().then((mod) => {
       if (cancelled) return;
@@ -121,8 +114,6 @@ export default function App() {
           />
         </Suspense>
       )}
-
-      {enableSpeedInsights && <SpeedInsights />}
     </div>
   );
 }
